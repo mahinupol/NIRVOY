@@ -1,0 +1,110 @@
+import { useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import type * as THREE from 'three';
+import {
+  computeFulcrumPose,
+  LaparoscopicPegTransferEngine,
+  solveFulcrumIK,
+  type OperationModuleSpec,
+} from '@astra/simulation-engine';
+import { PegTransferScene3D } from '../simulator/modules/PegTransferScene3D';
+import { AnatomicalHeart3D } from './AnatomicalHeart3D';
+import { LocalStudioEnvironment } from './LocalStudioEnvironment';
+
+const pegPreview = new LaparoscopicPegTransferEngine().getState();
+const leftPreviewPose = computeFulcrumPose('left', solveFulcrumIK('left', { x: -.11, y: .068, z: .02 }, 0, .42));
+const rightPreviewPose = computeFulcrumPose('right', solveFulcrumIK('right', { x: .105, y: .082, z: .025 }, 0, .7));
+
+function PreviewMesh({ kind }: { kind: OperationModuleSpec['previewAnatomy'] }) {
+  const ref = useRef<THREE.Group>(null);
+  useFrame((state) => {
+    if (ref.current) {
+      ref.current.rotation.y = state.clock.getElapsedTime() * 0.45;
+    }
+  });
+
+  if (kind === 'heart') {
+    return (
+      <group ref={ref} position={[0, -0.04, 0]}>
+        <AnatomicalHeart3D visualStyle="clinical" bpm={72} showStenosis scale={2.85} />
+      </group>
+    );
+  }
+
+  if (kind === 'pegboard') {
+    return (
+      <group ref={ref} position={[0, -.33, -.21]} scale={2.65}>
+        <PegTransferScene3D state={pegPreview} leftPose={leftPreviewPose} rightPose={rightPreviewPose}
+          leftFrozen={false} rightFrozen={false} mode="examination" />
+      </group>
+    );
+  }
+
+  if (kind === 'tissue-pad') {
+    return (
+      <group ref={ref} rotation={[0.4, 0, 0]}>
+        <mesh>
+          <boxGeometry args={[1.55, 0.16, 1.1]} />
+          <meshStandardMaterial color="#9f4a45" roughness={0.28} metalness={0.05} />
+        </mesh>
+        {[-0.45, -0.15, 0.15, 0.45].map((x, i) => (
+          <mesh key={i} position={[x, 0.09, Math.sin(i) * 0.16]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.055, 0.085, 24]} />
+            <meshBasicMaterial color="#10B981" />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (kind === 'brain') {
+    return (
+      <group ref={ref}>
+        <mesh position={[-0.22, 0, 0]} scale={[0.92, 0.85, 1.25]}>
+          <dodecahedronGeometry args={[0.52, 2]} />
+          <meshStandardMaterial color="#c084fc" emissive="#6d28d9" emissiveIntensity={0.25} roughness={0.35} />
+        </mesh>
+        <mesh position={[0.22, 0, 0]} scale={[0.92, 0.85, 1.25]}>
+          <dodecahedronGeometry args={[0.52, 2]} />
+          <meshStandardMaterial color="#a78bfa" emissive="#5b21b6" emissiveIntensity={0.25} roughness={0.35} />
+        </mesh>
+      </group>
+    );
+  }
+
+  // Default sterile surgical instrument tray
+  return (
+    <group ref={ref} rotation={[0.38, 0, 0]}>
+      <mesh position={[0, -0.1, 0]}>
+        <boxGeometry args={[1.65, 0.08, 1.1]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.7} roughness={0.3} />
+      </mesh>
+      {[-0.3, -0.1, 0.1, 0.3].map((z, idx) => (
+        <mesh key={idx} position={[0, 0, z]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.022, 0.022, 1.05, 14]} />
+          <meshStandardMaterial
+            color={['#00E5FF', '#10B981', '#38BDF8', '#A78BFA'][idx]}
+            metalness={0.85}
+            roughness={0.2}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+export function ModulePreview3D({ kind }: { kind: OperationModuleSpec['previewAnatomy'] }) {
+  return (
+    <div className="h-64 w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#040812]">
+      <Canvas camera={{ position: [0, 0.7, 2.5], fov: 42 }} dpr={[1, 2]}>
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[4, 6, 4]} intensity={2.0} />
+        <pointLight position={[-3, 2, 3]} intensity={1.1} color="#00E5FF" />
+        <LocalStudioEnvironment intensity={0.65} />
+        <PreviewMesh kind={kind} />
+        <OrbitControls enableZoom={false} enablePan={false} />
+      </Canvas>
+    </div>
+  );
+}
