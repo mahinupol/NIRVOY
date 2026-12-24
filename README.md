@@ -1,16 +1,7 @@
 # 💊 NIRVOY (নির্ভয়)
 ### AI-Powered Bangla Prescription Intelligence System
 
-NIRVOY is an intelligent, accessible healthcare web platform built to eliminate handwritten prescription confusion in Bangladesh. Powered by AI OCR (TrOCR + EasyOCR), Bangla NLP, Text-to-Speech (TTS), and DGDA counterfeit medicine verification, NIRVOY bridges the gap between doctors, patients, and pharmacies.
-
----
-
-## 👥 Team Goku (Creators)
-- **Mahin Hasan Upol** (0112230520) - AI & Full-Stack Lead Developer
-- **Bijoy Sen** (0112230404) - Software Engineer & System Architect
-- **Mst. Walina Tanjim** (0112230422) - UI/UX & Speech Synthesis Researcher
-- **MD. Mostafijur Rahman Joy** (0112231004) - Medical Database & Security Analyst
-- **Shukla Ghosh** (0112230029) - QA & Healthcare Systems Consultant
+NIRVOY is an intelligent, accessible healthcare web platform built to eliminate handwritten prescription confusion in Bangladesh. It combines prescription recognition, Bangla explanation & voice narration, DGDA counterfeit medicine verification, live nearby pharmacy discovery, and an integrated surgical simulator.
 
 ---
 
@@ -51,9 +42,13 @@ NIRVOY is an intelligent, accessible healthcare web platform built to eliminate 
 ---
 
 ## 🛠️ Technology Stack
-- **Frontend**: React 19, Vite, Lucide Icons, Canvas Confetti
-- **Export & Audio**: jsPDF, Web Speech API (Bengali Speech Synthesis)
-- **Styling**: Vanilla CSS Design System with Glassmorphism & Responsive Layout
+- **Frontend**: React 19, Vite, Lucide Icons, Canvas Confetti, Vanilla CSS
+- **Backend & Database**: Node.js, Express 5, PostgreSQL (Neon), JWT (`jsonwebtoken`), `bcryptjs`
+- **Dataset & OCR**: 21,714+ Bangladeshi DGDA Medicine Dataset, Tesseract.js
+- **Voice & Speech**: Browser Web Speech API (`SpeechRecognition` & Bengali Speech Synthesis)
+- **Maps & Location**: Google Maps Embed, OpenStreetMap Overpass API, Browser Geolocation
+- **Export**: jsPDF (PDF prescription & summary generation)
+- **Surgical Simulator (`Ai_Builders_congress`)**: TypeScript, Three.js / WebGL, MediaPipe Vision Engine, Simulation Engine
 
 ---
 

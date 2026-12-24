@@ -75,6 +75,28 @@ function AppShell() {
         </Routes>
       </Suspense>
       {!isSimRoute && <Footer />}
+      <a
+        href="http://localhost:3000/"
+        style={{
+          position: 'fixed',
+          bottom: '18px',
+          left: '18px',
+          zIndex: 9999,
+          padding: '8px 14px',
+          borderRadius: '999px',
+          background: '#059669',
+          color: '#ffffff',
+          fontSize: '13px',
+          fontWeight: 700,
+          textDecoration: 'none',
+          boxShadow: '0 4px 14px rgba(5, 150, 105, 0.35)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px'
+        }}
+      >
+        ← Back to NIRVOY
+      </a>
     </>
   );
 }

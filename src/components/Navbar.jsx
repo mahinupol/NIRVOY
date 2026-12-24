@@ -34,6 +34,10 @@ export default function Navbar({ currentTab, setCurrentTab }) {
     { id: 'pharmacy', label: isBn ? 'ফার্মেসি' : 'Pharmacy', icon: Building2 }
   ];
 
+  const handleOpenAstra = () => {
+    window.open('http://localhost:5173', '_blank', 'noopener,noreferrer');
+  };
+
   const handleTabClick = (tabId) => {
     setCurrentTab(tabId);
     setMobileMenuOpen(false);
@@ -123,6 +127,28 @@ export default function Navbar({ currentTab, setCurrentTab }) {
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={handleOpenAstra}
+              style={{
+                padding: '6px 12px',
+                borderRadius: '10px',
+                border: '1px solid #059669',
+                background: '#ecfdf5',
+                color: '#065f46',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexShrink: 0
+              }}
+            >
+              <Stethoscope size={15} />
+              <span>{isBn ? 'সার্জিক্যাল সিম' : 'Surgical Sim'}</span>
+            </button>
           </nav>
 
           {/* Right Action Controls */}
